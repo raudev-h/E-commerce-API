@@ -92,6 +92,9 @@ def _to_datetime_range(start_date: date, end_date: date) -> tuple[datetime, date
     if start_date > end_date:
         raise BadRequestException("start_date must be before or equal to end_date")
 
+    if end_date > date.today():
+        raise BadRequestException("end_date cannot be in the future")
+
     if (end_date - start_date).days > MAX_REPORT_RANGE_DAYS:
         raise BadRequestException(
             f"date range cannot exceed {MAX_REPORT_RANGE_DAYS} days"

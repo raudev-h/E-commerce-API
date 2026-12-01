@@ -74,6 +74,7 @@ function ReportTable({ headers, loading, empty, children }) {
 
 export default function AdminReports() {
   const [range, setRange] = useState(defaultRange)
+  const today = toDateInput(new Date())
   const [granularity, setGranularity] = useState('day')
   const [sales, setSales] = useState(null)
   const [topProducts, setTopProducts] = useState([])
@@ -126,6 +127,14 @@ export default function AdminReports() {
   // Reload sales and top products whenever the dates or granularity change
   useEffect(() => {
     if (!range.startDate || !range.endDate) return
+    if (range.endDate > toDateInput(new Date())) {
+      latestSalesRequest.current++ // discard any response still in flight
+      setSales(null)
+      setTopProducts([])
+      setSalesLoading(false)
+      setSalesError('End date cannot be in the future')
+      return
+    }
     if (range.startDate > range.endDate) {
       latestSalesRequest.current++ // discard any response still in flight
       setSales(null)
@@ -166,7 +175,7 @@ export default function AdminReports() {
           type="date"
           required
           value={range.startDate}
-          max={range.endDate}
+          max={range.endDate < today ? range.endDate : today}
           onChange={handleRangeChange}
           className="[color-scheme:dark]"
         />
@@ -177,6 +186,7 @@ export default function AdminReports() {
           required
           value={range.endDate}
           min={range.startDate}
+          max={today}
           onChange={handleRangeChange}
           className="[color-scheme:dark]"
         />
