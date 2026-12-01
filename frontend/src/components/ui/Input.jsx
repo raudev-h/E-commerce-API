@@ -10,7 +10,7 @@ export default function Input({ label, id, type, className = '', ...props }) {
   return (
     <div className="flex flex-col gap-1.5">
       {label && (
-        <label htmlFor={inputId} className="text-sm text-white/60">
+        <label htmlFor={inputId} className="text-sm font-medium text-ink/80">
           {label}
         </label>
       )}
@@ -18,14 +18,14 @@ export default function Input({ label, id, type, className = '', ...props }) {
         <input
           id={inputId}
           type={resolvedType}
-          className={`w-full bg-surface border border-white/10 rounded-lg px-4 py-2.5 text-white placeholder-white/30 focus:outline-none focus:border-brand/50 transition-colors ${isPassword ? 'pr-10' : ''} ${className}`}
+          className={`w-full bg-base/60 border border-line rounded-xl px-4 py-2.5 text-white placeholder-muted/50 focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/20 hover:border-brand/40 transition-all ${isPassword ? 'pr-10' : ''} ${className}`}
           {...props}
         />
         {isPassword && (
           <button
             type="button"
             onClick={() => setVisible((v) => !v)}
-            className="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors"
+            className="absolute right-3 top-1/2 -translate-y-1/2 text-muted/70 hover:text-muted transition-colors"
             tabIndex={-1}
           >
             {visible ? (

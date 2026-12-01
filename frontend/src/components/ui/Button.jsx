@@ -1,10 +1,10 @@
 export default function Button({ children, type = 'button', disabled, loading, variant = 'primary', className = '', ...props }) {
-  const base = 'flex items-center justify-center gap-2 font-semibold rounded-lg transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
+  const base = 'flex items-center justify-center gap-2 font-semibold rounded-xl transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed'
 
   const variants = {
-    primary: 'bg-brand text-[#0a0a0a] hover:bg-brand/90 active:scale-[0.98]',
-    secondary: 'border border-white/20 text-white/70 hover:text-white hover:border-white/40',
-    ghost: 'text-white/50 hover:text-white',
+    primary: 'btn-primary text-white',
+    secondary: 'border border-line bg-elevated/40 text-ink/80 hover:text-white hover:border-brand/60 hover:bg-brand/10',
+    ghost: 'text-muted hover:text-white',
   }
 
   return (

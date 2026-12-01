@@ -52,15 +52,15 @@ function Section({ title, aside, children }) {
 }
 
 function ReportTable({ headers, loading, empty, children }) {
-  if (loading) return <p className="text-white/40">Loading…</p>
-  if (empty) return <p className="text-white/40">{empty}</p>
+  if (loading) return <p className="text-muted/80">Loading…</p>
+  if (empty) return <p className="text-muted/80">{empty}</p>
   if (!children?.length) return null
 
   return (
-    <div className="border border-white/10 rounded-xl overflow-hidden">
+    <div className="border border-line rounded-2xl overflow-hidden bg-surface/60 backdrop-blur-sm shadow-card animate-fade-up">
       <table className="w-full text-sm">
         <thead>
-          <tr className="border-b border-white/10 text-white/40 text-left">
+          <tr className="border-b border-line bg-elevated/40 text-muted text-left text-xs uppercase tracking-wider">
             {headers.map((header) => (
               <th key={header} className="px-4 py-3 font-medium">{header}</th>
             ))}
@@ -156,7 +156,7 @@ export default function AdminReports() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="font-display text-2xl font-bold text-white">Reports</h1>
+        <h1 className="font-display text-3xl font-extrabold text-white tracking-tight">Reports</h1>
       </div>
 
       <div className="flex flex-wrap items-end gap-3 mb-8">
@@ -182,7 +182,7 @@ export default function AdminReports() {
         />
       </div>
 
-      {salesError && <p className="text-red-400 text-sm mb-8">{salesError}</p>}
+      {salesError && <p className="text-danger text-sm mb-8">{salesError}</p>}
 
       <Section
         title="Sales"
@@ -191,7 +191,7 @@ export default function AdminReports() {
             value={granularity}
             onChange={handleGranularityChange}
             aria-label="Granularity"
-            className="bg-surface border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-brand/50"
+            className="bg-surface border border-line rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/20 transition-all"
           >
             <option value="day">By day</option>
             <option value="month">By month</option>
@@ -200,13 +200,13 @@ export default function AdminReports() {
       >
         {sales && (
           <div className="grid grid-cols-2 gap-4 mb-4">
-            <div className="border border-white/10 rounded-xl px-4 py-3">
-              <p className="text-xs text-white/40 mb-1">Total orders</p>
-              <p className="font-display text-2xl font-bold text-white">{sales.total_orders}</p>
+            <div className="bg-surface/70 border border-line rounded-2xl px-5 py-4 shadow-card">
+              <p className="text-xs text-muted/80 mb-1">Total orders</p>
+              <p className="font-display text-3xl font-extrabold text-white tracking-tight">{sales.total_orders}</p>
             </div>
-            <div className="border border-white/10 rounded-xl px-4 py-3">
-              <p className="text-xs text-white/40 mb-1">Total revenue</p>
-              <p className="font-display text-2xl font-bold text-brand">{formatMoney(sales.grand_total)}</p>
+            <div className="bg-surface/70 border border-line rounded-2xl px-5 py-4 shadow-card">
+              <p className="text-xs text-muted/80 mb-1">Total revenue</p>
+              <p className="font-display text-3xl font-extrabold text-gradient">{formatMoney(sales.grand_total)}</p>
             </div>
           </div>
         )}
@@ -216,11 +216,11 @@ export default function AdminReports() {
           empty={!salesError && !sales?.rows.length && 'No sales in this period.'}
         >
           {sales?.rows.map((row) => (
-            <tr key={row.period} className="border-b border-white/5 hover:bg-white/[0.02]">
+            <tr key={row.period} className="border-b border-line/60 hover:bg-brand/5 transition-colors">
               <td className="px-4 py-3 text-white font-medium">{formatPeriod(row.period, sales.granularity)}</td>
-              <td className="px-4 py-3 text-white/50">{row.orders_count}</td>
-              <td className="px-4 py-3 text-white/50">{formatMoney(row.total_revenue)}</td>
-              <td className="px-4 py-3 text-white/50">{formatMoney(row.average_ticket)}</td>
+              <td className="px-4 py-3 text-muted">{row.orders_count}</td>
+              <td className="px-4 py-3 text-muted">{formatMoney(row.total_revenue)}</td>
+              <td className="px-4 py-3 text-muted">{formatMoney(row.average_ticket)}</td>
             </tr>
           ))}
         </ReportTable>
@@ -233,10 +233,10 @@ export default function AdminReports() {
           empty={!salesError && !topProducts.length && 'No products sold in this period.'}
         >
           {topProducts.map((row) => (
-            <tr key={row.product_id} className="border-b border-white/5 hover:bg-white/[0.02]">
+            <tr key={row.product_id} className="border-b border-line/60 hover:bg-brand/5 transition-colors">
               <td className="px-4 py-3 text-white font-medium">{row.product_name}</td>
-              <td className="px-4 py-3 text-white/50">{row.units_sold}</td>
-              <td className="px-4 py-3 text-white/50">{formatMoney(row.revenue)}</td>
+              <td className="px-4 py-3 text-muted">{row.units_sold}</td>
+              <td className="px-4 py-3 text-muted">{formatMoney(row.revenue)}</td>
             </tr>
           ))}
         </ReportTable>
@@ -246,7 +246,7 @@ export default function AdminReports() {
         title="Low stock"
         aside={
           <form onSubmit={handleThresholdSubmit} className="flex items-center gap-2">
-            <label htmlFor="threshold" className="text-sm text-white/40">Stock at or below</label>
+            <label htmlFor="threshold" className="text-sm text-muted/80">Stock at or below</label>
             <input
               id="threshold"
               type="number"
@@ -254,7 +254,7 @@ export default function AdminReports() {
               required
               value={threshold}
               onChange={(e) => setThreshold(e.target.value)}
-              className="w-20 bg-surface border border-white/10 rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-brand/50"
+              className="w-20 bg-surface border border-line rounded-lg px-3 py-1.5 text-sm text-white focus:outline-none focus:border-brand focus:ring-4 focus:ring-brand/20 transition-all"
             />
             <Button type="submit" variant="secondary" loading={lowStockLoading} className="px-3 py-1.5 text-sm">
               Update
@@ -262,19 +262,19 @@ export default function AdminReports() {
           </form>
         }
       >
-        {lowStockError && <p className="text-red-400 text-sm mb-4">{lowStockError}</p>}
+        {lowStockError && <p className="text-danger text-sm mb-4">{lowStockError}</p>}
         <ReportTable
           headers={['Product', 'Category', 'Stock']}
           loading={lowStockLoading}
           empty={!lowStock.length && 'No products at or below this stock level.'}
         >
           {lowStock.map((row) => (
-            <tr key={row.product_id} className="border-b border-white/5 hover:bg-white/[0.02]">
+            <tr key={row.product_id} className="border-b border-line/60 hover:bg-brand/5 transition-colors">
               <td className="px-4 py-3 text-white font-medium">{row.product_name}</td>
-              <td className="px-4 py-3 text-white/50">{row.category_name ?? '—'}</td>
+              <td className="px-4 py-3 text-muted">{row.category_name ?? '—'}</td>
               <td className="px-4 py-3">
                 <span className={`text-xs px-2 py-0.5 rounded-full ${
-                  row.stock === 0 ? 'bg-red-500/10 text-red-400' : 'bg-yellow-500/10 text-yellow-400'
+                  row.stock === 0 ? 'bg-danger/10 text-danger' : 'bg-yellow-500/10 text-yellow-400'
                 }`}>
                   {row.stock}
                 </span>

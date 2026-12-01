@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from 'react-router-dom'
 import Navbar from './components/Navbar'
+import Footer from './components/Footer'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -23,9 +24,9 @@ function ProtectedRoute({ children }) {
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-base font-body">
+    <div className="min-h-screen font-body">
       <Navbar />
-      <main className="pt-16">
+      <main className="pt-[100px]">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
@@ -57,6 +58,7 @@ export default function App() {
           </Route>
         </Routes>
       </main>
+      <Footer />
     </div>
   )
 }

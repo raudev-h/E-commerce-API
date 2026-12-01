@@ -39,9 +39,13 @@ export default function Register() {
   }
 
   return (
-    <div className="flex items-center justify-center min-h-[calc(100vh-4rem)] px-6">
-      <div className="w-full max-w-sm">
-        <h1 className="font-display text-3xl font-bold text-white mb-8 text-center">
+    <div className="relative isolate flex items-center justify-center min-h-[calc(100vh-100px)] px-6 py-12 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="absolute top-[10%] left-[15%] w-80 h-80 rounded-full bg-brand/25 blur-[100px] animate-float" />
+        <div className="absolute bottom-[5%] right-[12%] w-72 h-72 rounded-full bg-violet/20 blur-[100px] animate-float-slow" />
+      </div>
+      <div className="w-full max-w-sm bg-surface/70 backdrop-blur-xl border border-line rounded-3xl p-8 shadow-card animate-scale-in">
+        <h1 className="font-display text-4xl font-extrabold text-gradient animate-gradient-x mb-8 text-center">
           Register
         </h1>
 
@@ -94,16 +98,16 @@ export default function Register() {
             placeholder="••••••••"
           />
 
-          {error && <p className="text-red-400 text-sm">{error}</p>}
+          {error && <p className="text-danger text-sm bg-danger/10 border border-danger/30 rounded-lg px-3 py-2 animate-fade-in">{error}</p>}
 
           <Button type="submit" loading={loading} className="mt-2 py-2.5">
             {loading ? 'Creating account…' : 'Create account'}
           </Button>
         </form>
 
-        <p className="text-center text-white/40 text-sm mt-6">
+        <p className="text-center text-muted/80 text-sm mt-6">
           Already have an account?{' '}
-          <Link to="/login" className="text-brand hover:underline">
+          <Link to="/login" className="text-cyan font-medium hover:text-white transition-colors">
             Login
           </Link>
         </p>
