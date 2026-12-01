@@ -2,6 +2,8 @@
 
 Aplicación full-stack de e-commerce con **FastAPI** en el backend y **React + Vite** en el frontend. Incluye autenticación JWT, gestión de catálogo (categorías y productos), carrito de compras, órdenes, panel de administración y subida de imágenes a Cloudinary.
 
+**En producción:** tienda en [shop.raudev-h.pro](https://shop.raudev-h.pro) · API y documentación interactiva en [api.raudev-h.pro/docs](https://api.raudev-h.pro/docs)
+
 ---
 
 ## Stack Tecnológico
