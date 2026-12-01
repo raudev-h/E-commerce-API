@@ -1,13 +1,140 @@
-@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap');
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
+  html {
+    color-scheme: dark;
+  }
+
   body {
-    background-color: #0a0a0a;
-    color: #f0f0f0;
-    font-family: 'DM Sans', sans-serif;
+    background-color: #060A1F;
+    color: #EEF2FF;
+    font-family: 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    /* Mantiene estable el tamaño visual mientras carga la fuente web */
+    font-size-adjust: from-font;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Brillos ambientales fijos detrás de todo el contenido */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(600px circle at 85% -10%, rgba(46, 91, 255, 0.18), transparent 60%),
+      radial-gradient(500px circle at -5% 35%, rgba(139, 92, 246, 0.10), transparent 60%),
+      radial-gradient(500px circle at 60% 110%, rgba(0, 209, 255, 0.08), transparent 60%);
+  }
+
+  ::selection {
+    background: rgba(46, 91, 255, 0.45);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #00D1FF;
+    outline-offset: 2px;
+  }
+
+  /* Scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #22306E transparent;
+  }
+  *::-webkit-scrollbar { width: 10px; height: 10px; }
+  *::-webkit-scrollbar-thumb { background: #22306E; border-radius: 999px; border: 2px solid #060A1F; }
+  *::-webkit-scrollbar-thumb:hover { background: #2E5BFF; }
+}
+
+@layer components {
+  /* Texto con degradado azul → cian */
+  .text-gradient {
+    @apply bg-gradient-to-r from-brand-light via-cyan to-brand-light bg-clip-text text-transparent;
+    background-size: 200% auto;
+  }
+
+  /* Botón principal con degradado y brillo */
+  .btn-primary {
+    @apply bg-gradient-to-br from-brand to-brand-light text-white shadow-glow
+      hover:shadow-glow-lg hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]
+      transition-all duration-200;
+  }
+
+  /* Tarjeta con borde iluminado al pasar el ratón */
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:border-brand/50 hover:shadow-card;
+  }
+
+  /* Efecto shimmer para skeletons */
+  .skeleton {
+    @apply relative overflow-hidden bg-elevated/60;
+  }
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateX(-100%);
+    background: linear-gradient(90deg, transparent, rgba(91, 140, 255, 0.12), transparent);
+    animation: shimmer 1.6s infinite;
+  }
+
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
+
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Entrada escalonada de elementos de una lista */
+@layer utilities {
+  .stagger > *:nth-child(1) { animation-delay: 0ms; }
+  .stagger > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger > *:nth-child(3) { animation-delay: 120ms; }
+  .stagger > *:nth-child(4) { animation-delay: 180ms; }
+  .stagger > *:nth-child(5) { animation-delay: 240ms; }
+  .stagger > *:nth-child(6) { animation-delay: 300ms; }
+  .stagger > *:nth-child(7) { animation-delay: 360ms; }
+  .stagger > *:nth-child(8) { animation-delay: 420ms; }
+  .stagger > *:nth-child(9) { animation-delay: 480ms; }
+  .stagger > *:nth-child(n+10) { animation-delay: 540ms; }
+}
+
+/*
+ * Revelado al hacer scroll (scroll-driven animations).
+ * Mejora progresiva: es decorativo, así que sin soporte o con
+ * movimiento reducido el contenido simplemente aparece sin animación.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        translate: 0 32px;
+        scale: 0.98;
+      }
+    }
+
+    .reveal {
+      animation: reveal-up auto cubic-bezier(0.22, 1, 0.36, 1) backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
   }
 }

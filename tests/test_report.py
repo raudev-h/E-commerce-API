@@ -1,7 +1,7 @@
 import pytest
 import pytest_asyncio
 from decimal import Decimal
-from datetime import datetime
+from datetime import date, datetime, timedelta
 from httpx import AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession
 from models import Order, OrderItem, Product, Status
@@ -109,6 +109,39 @@ async def test_sales_report_with_start_date_after_end_date_returns_400(
     params = {"start_date": "2026-02-01", "end_date": "2026-01-01"}
 
     response = await auth_admin_client.get("/reports/sales", params=params)
+
+    assert response.status_code == 400
+
+
+async def test_sales_report_with_end_date_in_future_returns_400(
+    auth_admin_client: AsyncClient,
+):
+    tomorrow = date.today() + timedelta(days=1)
+    params = {"start_date": date.today().isoformat(), "end_date": tomorrow.isoformat()}
+
+    response = await auth_admin_client.get("/reports/sales", params=params)
+
+    assert response.status_code == 400
+    assert response.json()["detail"] == "end_date cannot be in the future"
+
+
+async def test_sales_report_with_end_date_today_returns_200(
+    auth_admin_client: AsyncClient,
+):
+    params = {"start_date": date.today().isoformat(), "end_date": date.today().isoformat()}
+
+    response = await auth_admin_client.get("/reports/sales", params=params)
+
+    assert response.status_code == 200
+
+
+async def test_top_products_report_with_end_date_in_future_returns_400(
+    auth_admin_client: AsyncClient,
+):
+    tomorrow = date.today() + timedelta(days=1)
+    params = {"start_date": date.today().isoformat(), "end_date": tomorrow.isoformat()}
+
+    response = await auth_admin_client.get("/reports/top-products", params=params)
 
     assert response.status_code == 400
 

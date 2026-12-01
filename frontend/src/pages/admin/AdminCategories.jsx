@@ -81,21 +81,21 @@ export default function AdminCategories() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="font-display text-2xl font-bold text-white">Categories</h1>
+        <h1 className="font-display text-3xl font-extrabold text-white tracking-tight">Categories</h1>
         <Button onClick={openCreate} className="px-4 py-2 text-sm">
           + New category
         </Button>
       </div>
 
       {loading ? (
-        <p className="text-white/40">Loading…</p>
+        <p className="text-muted/80">Loading…</p>
       ) : categories.length === 0 ? (
-        <p className="text-white/40">No categories yet.</p>
+        <p className="text-muted/80">No categories yet.</p>
       ) : (
-        <div className="border border-white/10 rounded-xl overflow-hidden">
+        <div className="border border-line rounded-2xl overflow-hidden bg-surface/60 backdrop-blur-sm shadow-card animate-fade-up">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-white/40 text-left">
+              <tr className="border-b border-line bg-elevated/40 text-muted text-left text-xs uppercase tracking-wider">
                 <th className="px-4 py-3 font-medium">Name</th>
                 <th className="px-4 py-3 font-medium">Description</th>
                 <th className="px-4 py-3 font-medium">Active</th>
@@ -104,11 +104,11 @@ export default function AdminCategories() {
             </thead>
             <tbody>
               {categories.map((cat) => (
-                <tr key={cat.id} className="border-b border-white/5 hover:bg-white/[0.02]">
+                <tr key={cat.id} className="border-b border-line/60 hover:bg-brand/5 transition-colors">
                   <td className="px-4 py-3 text-white font-medium">{cat.name}</td>
-                  <td className="px-4 py-3 text-white/50">{cat.description || '—'}</td>
+                  <td className="px-4 py-3 text-muted">{cat.description || '—'}</td>
                   <td className="px-4 py-3">
-                    <span className={`text-xs px-2 py-0.5 rounded-full ${cat.is_active ? 'bg-green-500/10 text-green-400' : 'bg-white/5 text-white/30'}`}>
+                    <span className={`text-xs px-2 py-0.5 rounded-full ${cat.is_active ? 'bg-success/10 text-success' : 'bg-elevated/60 text-muted/70'}`}>
                       {cat.is_active ? 'Active' : 'Inactive'}
                     </span>
                   </td>
@@ -116,14 +116,14 @@ export default function AdminCategories() {
                     <div className="flex gap-2 justify-end">
                       <button
                         onClick={() => openEdit(cat)}
-                        className="text-xs text-white/50 hover:text-white transition-colors"
+                        className="text-xs text-muted hover:text-white transition-colors"
                       >
                         Edit
                       </button>
                       <button
                         onClick={() => handleDelete(cat.id)}
                         disabled={deleteId === cat.id}
-                        className="text-xs text-red-400/60 hover:text-red-400 transition-colors disabled:opacity-50"
+                        className="text-xs text-danger/60 hover:text-danger transition-colors disabled:opacity-50"
                       >
                         {deleteId === cat.id ? '…' : 'Delete'}
                       </button>
@@ -137,8 +137,8 @@ export default function AdminCategories() {
       )}
 
       {modal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-4">
-          <div className="bg-surface border border-white/10 rounded-xl p-6 w-full max-w-md">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-base/70 backdrop-blur-sm animate-fade-in px-4">
+          <div className="bg-surface border border-line rounded-2xl p-6 w-full shadow-card animate-scale-in max-w-md">
             <h2 className="font-display text-lg font-bold text-white mb-5">
               {modal.mode === 'create' ? 'New category' : 'Edit category'}
             </h2>
@@ -158,7 +158,7 @@ export default function AdminCategories() {
                 onChange={handleChange}
                 placeholder="All electronic devices"
               />
-              {error && <p className="text-red-400 text-sm">{error}</p>}
+              {error && <p className="text-danger text-sm">{error}</p>}
               <div className="flex gap-3 justify-end mt-2">
                 <Button
                   type="button"

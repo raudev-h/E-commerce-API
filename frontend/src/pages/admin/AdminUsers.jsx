@@ -52,17 +52,17 @@ export default function AdminUsers() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h1 className="font-display text-2xl font-bold text-white">Users</h1>
-        <span className="text-sm text-white/30">{users.length} total</span>
+        <h1 className="font-display text-3xl font-extrabold text-white tracking-tight">Users</h1>
+        <span className="text-sm text-muted/70">{users.length} total</span>
       </div>
 
       {loading ? (
-        <p className="text-white/40">Loading…</p>
+        <p className="text-muted/80">Loading…</p>
       ) : (
-        <div className="border border-white/10 rounded-xl overflow-hidden">
+        <div className="border border-line rounded-2xl overflow-hidden bg-surface/60 backdrop-blur-sm shadow-card animate-fade-up">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-white/40 text-left">
+              <tr className="border-b border-line bg-elevated/40 text-muted text-left text-xs uppercase tracking-wider">
                 <th className="px-4 py-3 font-medium">Status</th>
                 <th className="px-4 py-3 font-medium">Name</th>
                 <th className="px-4 py-3 font-medium">Email</th>
@@ -76,12 +76,12 @@ export default function AdminUsers() {
                 const isCurrentUser = u.id === currentUser?.sub
                 const busy = updating === u.id
                 return (
-                  <tr key={u.id} className="border-b border-white/5 hover:bg-white/[0.02]">
+                  <tr key={u.id} className="border-b border-line/60 hover:bg-brand/5 transition-colors">
                     <td className="px-4 py-3">
                       <span className={`text-xs px-2 py-0.5 rounded-full ${
                         u.is_active
-                          ? 'bg-green-500/10 text-green-400'
-                          : 'bg-white/5 text-white/30'
+                          ? 'bg-success/10 text-success'
+                          : 'bg-elevated/60 text-muted/70'
                       }`}>
                         {u.is_active ? 'Active' : 'Inactive'}
                       </span>
@@ -89,16 +89,16 @@ export default function AdminUsers() {
                     <td className="px-4 py-3 text-white font-medium">
                       {u.first_name} {u.last_name}
                     </td>
-                    <td className="px-4 py-3 text-white/50">{u.email}</td>
-                    <td className="px-4 py-3 text-white/30 text-xs">{formatDate(u.created_at)}</td>
-                    <td className="px-4 py-3 text-white/30 text-xs">{formatDate(u.updated_at)}</td>
+                    <td className="px-4 py-3 text-muted">{u.email}</td>
+                    <td className="px-4 py-3 text-muted/70 text-xs">{formatDate(u.created_at)}</td>
+                    <td className="px-4 py-3 text-muted/70 text-xs">{formatDate(u.updated_at)}</td>
                     <td className="px-4 py-3">
                       {!isCurrentUser && (
                         <div className="flex gap-3 justify-end">
                           <button
                             onClick={() => toggleRole(u)}
                             disabled={busy}
-                            className="text-xs text-white/40 hover:text-white transition-colors disabled:opacity-30"
+                            className="text-xs text-muted/80 hover:text-white transition-colors disabled:opacity-30"
                           >
                             {busy ? '…' : u.role === 'admin' ? 'Make user' : 'Make admin'}
                           </button>
@@ -107,8 +107,8 @@ export default function AdminUsers() {
                             disabled={busy}
                             className={`text-xs transition-colors disabled:opacity-30 ${
                               u.is_active
-                                ? 'text-red-400/60 hover:text-red-400'
-                                : 'text-green-400/60 hover:text-green-400'
+                                ? 'text-danger/60 hover:text-danger'
+                                : 'text-success/60 hover:text-success'
                             }`}
                           >
                             {busy ? '…' : u.is_active ? 'Deactivate' : 'Activate'}
